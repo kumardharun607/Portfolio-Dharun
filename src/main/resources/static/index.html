@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Dharunkumar | Full Stack Developer — 3D Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <canvas id="webgl-bg"></canvas>
+    <div id="robot-container"></div>
+
+    <nav>
+        <div class="logo">Dharun<span>kumar</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="container hero">
+        <div class="hero-content-grid">
+            <div class="hero-text" style="transform: translateZ(50px);">
+                <p class="greeting">HI, I'M</p>
+                <div class="typing-container">M. Dharunkumar</div>
+                <div class="typing-container role-line">
+                    <span class="typing-text" id="roleText">Full Stack Developer</span>
+                </div>
+                <p class="hero-desc">Results-driven Full Stack Developer with professional experience in PHP, Laravel, and Java technologies. Adept at building robust web applications, CRM systems, and scalable backends.</p>
+                <div class="hero-buttons">
+                    <a href="/api/resume/download" class="btn btn-primary" id="downloadResume">
+                        <i class="fa-solid fa-download"></i> Download Resume
+                    </a>
+                    <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-3d-wrapper">
+                <div class="hero-photo-stage">
+                    <div class="hero-3d-box" data-tilt data-tilt-max="12" data-tilt-speed="400" data-tilt-perspective="1000">
+                        <img src="/images/Dharun_Purple_Theme.jpg" alt="M. Dharunkumar" class="hero-photo" id="avatarBox">
+                        <div class="photo-light-overlay"></div>
+                    </div>
+                    <!-- Desk lamp on the right -->
+                    <div class="photo-lamp" aria-hidden="true">
+                        <div class="lamp-arm"></div>
+                        <div class="lamp-head">
+                            <div class="lamp-bulb"></div>
+                        </div>
+                        <div class="lamp-beam"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-hint"><i class="fa-solid fa-chevron-down"></i> Scroll to explore 3D world</div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="glass-panel" data-tilt data-tilt-max="3" data-tilt-speed="400">
+            <h3 style="margin-bottom: 15px; color: var(--secondary);"><i class="fa-solid fa-user-astronaut"></i> Professional Profile</h3>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px;">
+                Results-driven Full Stack Developer with professional experience in PHP, Laravel, and Java technologies. I am passionate about creating innovative web solutions and have gained hands-on exposure to real-time project workflows and debugging. My career objective is to leverage my skills in RESTful APIs, database management, and UI styling to deliver efficient and high-quality software solutions.
+            </p>
+            <div class="info-row">
+                <div><strong>Location:</strong> Chennai, Tamil Nadu</div>
+                <div><strong>Phone:</strong> +91 6379888340</div>
+                <div><strong>Email:</strong> dharunkumar.codes@gmail.com</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container">
+        <h2 class="section-title">Technical Arsenal</h2>
+        <div class="grid-cards">
+            <div class="skill-card" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                <i class="fa-brands fa-react"></i>
+                <h3>Frontend</h3>
+                <ul class="skill-list">
+                    <li>React.js (Hooks, State)</li>
+                    <li>JavaScript (ES6, AJAX, jQuery)</li>
+                    <li>HTML5 & CSS3</li>
+                    <li>Three.js & WebGL</li>
+                    <li>Tailwind CSS</li>
+                </ul>
+            </div>
+            <div class="skill-card" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                <i class="fa-brands fa-java"></i>
+                <h3>Backend</h3>
+                <ul class="skill-list">
+                    <li>Java (OOP, Streams, JDBC)</li>
+                    <li>Spring Boot & Spring MVC</li>
+                    <li>PHP & Laravel</li>
+                    <li>Hibernate (ORM, JPA)</li>
+                </ul>
+            </div>
+            <div class="skill-card" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                <i class="fa-solid fa-database"></i>
+                <h3>Database & Tools</h3>
+                <ul class="skill-list">
+                    <li>MySQL & Oracle SQL</li>
+                    <li>Git & GitHub</li>
+                    <li>VS Code & Postman</li>
+                    <li>REST API Development</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="container">
+        <h2 class="section-title">Experience</h2>
+        <div class="glass-panel" data-tilt data-tilt-max="2" data-tilt-speed="400" style="margin-left: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                <div>
+                    <h3 style="font-size: 1.5rem; color: #fff;">Software Engineer</h3>
+                    <p style="color: var(--secondary); font-weight: 600;">Mic & Mac Solution Pvt Ltd</p>
+                </div>
+            </div>
+            <ul style="color: var(--text-muted); line-height: 2; margin-left: 20px; margin-bottom: 30px;">
+                <li>Full-cycle web application development and maintenance.</li>
+                <li>Designed and developed robust REST APIs for cross-platform integration.</li>
+                <li>Database management, optimization, and query tuning.</li>
+                <li>Active feature implementation and advanced bug fixing.</li>
+            </ul>
+            <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <h3 style="font-size: 1.3rem; color: #fff;">Internship</h3>
+                <p style="color: var(--secondary); font-weight: 600;">QuantumQLabs (10/2024 - 05/2025)</p>
+                <p style="color: var(--text-muted); margin-top: 10px;">Worked in a challenging environment to develop innovative web solutions, gaining hands-on exposure to real-time project workflows and debugging.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="grid-cards">
+            <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
+                 onclick="openModal('Bank Loan Management System', 'Core Java, Spring Boot, Hibernate, JPA, Oracle SQL', 'Implemented loan application, eligibility checking, EMI calculation, approval workflow, and repayment tracking modules. Tested APIs with Postman and managed source code using Git and GitHub.', 'https://github.com/kumardharun607')">
+                <div class="project-content">
+                    <div class="project-tags"><span class="tag">Java</span><span class="tag">Spring Boot</span></div>
+                    <h3>Bank Loan Management</h3>
+                    <p>Comprehensive financial backend system with EMI and approval workflows.</p>
+                </div>
+            </div>
+            <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
+                 onclick="openModal('Smart Healthcare Solutions for Multi-Disease Prediction', 'Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Oracle SQL', 'Developed a full-stack healthcare application using Spring Boot, Spring MVC, Spring Data JPA, Hibernate, Oracle SQL, HTML, CSS and JavaScript to assist in early diagnosis of multiple diseases using user-provided symptoms. Built RESTful APIs to collect patient symptoms, manage patient records, and generate disease prediction results.', 'https://github.com/kumardharun607')">
+                <div class="project-content">
+                    <div class="project-tags"><span class="tag">Full Stack</span><span class="tag">Healthcare</span></div>
+                    <h3>Smart Disease Prediction</h3>
+                    <p>RESTful APIs to collect symptoms, manage patient records, and predict diseases.</p>
+                </div>
+            </div>
+            <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
+                 onclick="openModal('Agni Scrap Distributor CRM', 'Laravel, PHP, MySQL, AJAX, jQuery', 'Complete CRM solution developed for logistics, inventory, and distributor management with live deployment.', 'https://agniscarpdistributercrm.site.je/login')">
+                <div class="project-content">
+                    <div class="project-tags"><span class="tag">Laravel</span><span class="tag">PHP</span></div>
+                    <h3>Agni Scrap CRM</h3>
+                    <p>Live deployment of a complex Customer Relationship Management software.</p>
+                </div>
+            </div>
+            <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
+                 onclick="openModal('Master CRUD Management', 'Laravel, PHP, MySQL', 'Master CRUD Management application built for streamlined data manipulation and country records management.', 'https://mastercrud.42web.io/country')">
+                <div class="project-content">
+                    <div class="project-tags"><span class="tag">Laravel</span><span class="tag">CRUD</span></div>
+                    <h3>Master CRUD Management</h3>
+                    <p>Robust data administration and country management system.</p>
+                </div>
+            </div>
+            <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
+                 onclick="openModal('Kanban Task Management', 'HTML, CSS, JavaScript, UI/UX', 'Interactive Kanban task management board designed for tracking workflows, task statuses, and personal productivity.', 'https://kanban.site.je/front_ui.html')">
+                <div class="project-content">
+                    <div class="project-tags"><span class="tag">Frontend</span><span class="tag">JavaScript</span></div>
+                    <h3>Kanban Task Management</h3>
+                    <p>Dynamic task tracking board with responsive layout and clean UI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="container">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="glass-panel" data-tilt data-tilt-max="3" data-tilt-speed="400">
+            <h3 style="color: var(--secondary); margin-bottom: 5px;">Bachelor of Engineering - CSE</h3>
+            <h4 style="color: #fff; margin-bottom: 10px;">Sasurie College of Engineering (2021-2025)</h4>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">CGPA: 8.09 | Focused on Software Engineering, Data Structures, and Algorithms.</p>
+            <h3 style="color: var(--secondary); margin-bottom: 5px;">HSC</h3>
+            <h4 style="color: #fff; margin-bottom: 10px;">Cambridge Matriculation Higher Secondary School (2020-2021)</h4>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Percentage: 84%</p>
+            <hr style="border-color: var(--glass-border); margin-bottom: 20px;">
+            <h3 style="color: #fff; margin-bottom: 15px;"><i class="fa-solid fa-certificate"></i> Certifications</h3>
+            <ul style="color: var(--text-muted); line-height: 1.8; list-style-type: square; margin-left: 20px;">
+                <li><strong>Git & GitHub:</strong> Version control basics and repository management.</li>
+                <li><strong>Conference Paper Presentation:</strong> "Smart Healthcare Solution For Multi Disease Prediction Using Symptom Analysis For Early Diagnosis" at Sree Sakthi Engineering College.</li>
+                <li><strong>Course:</strong> Java Full Stack Development - QSpiders, Vadapalani, Chennai.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="achievements" class="container">
+        <h2 class="section-title" style="text-align: center;">By The Numbers</h2>
+        <div class="stats-grid">
+            <div class="stat-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><h2>05+</h2><p>Projects Completed</p></div>
+            <div class="stat-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><h2>15+</h2><p>Technologies Learned</p></div>
+            <div class="stat-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><h2>12+</h2><p>GitHub Repositories</p></div>
+            <div class="stat-item" data-tilt data-tilt-max="10" data-tilt-speed="400"><h2>500+</h2><p>Coding Hours</p></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-grid">
+            <div class="glass-panel" data-tilt data-tilt-max="2" data-tilt-speed="400">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="cName" class="form-control" placeholder="Your Name" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="cEmail" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="cMessage" class="form-control" rows="5" placeholder="Your Message" required maxlength="2000"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="sendBtn" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-paper-plane"></i> <span>Send Message</span>
+                    </button>
+                    <p id="formStatus" class="form-status"></p>
+                </form>
+            </div>
+            <div class="contact-info">
+                <div>
+                    <h3 style="color: var(--secondary); margin-bottom: 10px;">Contact Info</h3>
+                    <p><i class="fa-solid fa-user"></i> M. Dharunkumar</p>
+                    <p><i class="fa-solid fa-envelope"></i> dharunkumar.codes@gmail.com</p>
+                    <p><i class="fa-solid fa-envelope"></i> kumardharun607@gmail.com</p>
+                    <p><i class="fa-solid fa-phone"></i> +91 6379888340</p>
+                    <p><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu</p>
+                </div>
+                <div class="action-buttons">
+                    <a href="tel:+916379888340" class="btn btn-outline"><i class="fa-solid fa-phone"></i> Call</a>
+                    <a href="mailto:dharunkumar.codes@gmail.com" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Email</a>
+                    <a href="https://wa.me/916379888340" target="_blank" class="btn btn-outline"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    <a href="https://www.linkedin.com/in/techdharunkumar/" target="_blank" class="btn btn-outline"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    <a href="https://github.com/kumardharun607" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="color: var(--text-muted); margin-bottom: 10px;">&copy; 2026 M. Dharunkumar. All Rights Reserved. | Powered by Three.js + Spring Boot</p>
+        <a href="#hero" style="color: var(--secondary); text-decoration: none; font-size: 0.9rem;"><i class="fa-solid fa-arrow-up"></i> Back To Top</a>
+    </footer>
+
+    <!-- Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="m-title"></h2>
+            <p id="m-tech"></p>
+            <p id="m-desc"></p>
+            <a id="m-link" href="#" target="_blank" class="btn btn-primary"><i class="fa-solid fa-link"></i> Live Server / Repo Link</a>
+        </div>
+    </div>
+
+    <script src="/js/robot.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
