@@ -1,0 +1,25 @@
+Name: M. Dharunkumar
+Role: Full-Stack Software Developer (Java, Spring Boot, Web Development)
+Email: dharunkumar.codes@gmail.com
+Portfolio URL: https://dharun-portfolio-app.onrender.com
+
+SUMMARY:
+Passionate software developer specializing in building scalable backend APIs with Java and Spring Boot, responsive web interfaces, and cloud-deployed applications.
+
+TECHNICAL SKILLS:
+- Backend: Java 21, Spring Boot, REST APIs, Spring Mail, Maven
+- Frontend: HTML5, CSS3, JavaScript (ES6+), Thymeleaf
+- DevOps & Tools: Docker, Git, GitHub, Render Cloud Deployment
+
+PROJECTS:
+1. Personal Developer Portfolio (Spring Boot + Docker + Render):
+   - Built a full-stack portfolio website with interactive UI animations, resume viewer/download, and an automated HTML contact form powered by Spring Mail and Brevo SMTP.
+2. [Add your 2nd project name, tech stack, and key achievements from M_Dharunkumar_Resume.html]
+3. [Add your 3rd project name, tech stack, and key achievements from M_Dharunkumar_Resume.html]
+
+EDUCATION & CERTIFICATIONS:
+- [Add your degree, college/university, graduation year, and certifications from M_Dharunkumar_Resume.html]
+
+AVAILABILITY & CONTACT:
+- Open to software development opportunities, internships, and collaborative projects.
+- Visitors can reach Dharunkumar directly via the Contact section on this website or by emailing dharunkumar.codes@gmail.com.
