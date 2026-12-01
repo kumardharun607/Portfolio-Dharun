@@ -2,22 +2,28 @@ package com.dharun.portfolio.model;
 
 public class ChatResponse {
     private String reply;
-    private int remainingTokens;
-    private int maxTokens;
-    private boolean locked;
-    private long unlockAtEpochMs;
+    private boolean success;
 
-    public ChatResponse(String reply, int remainingTokens, int maxTokens, boolean locked, long unlockAtEpochMs) {
+    public ChatResponse() {}
+
+    public ChatResponse(String reply, boolean success) {
         this.reply = reply;
-        this.remainingTokens = remainingTokens;
-        this.maxTokens = maxTokens;
-        this.locked = locked;
-        this.unlockAtEpochMs = unlockAtEpochMs;
+        this.success = success;
     }
 
-    public String getReply() { return reply; }
-    public int getRemainingTokens() { return remainingTokens; }
-    public int getMaxTokens() { return maxTokens; }
-    public boolean isLocked() { return locked; }
-    public long getUnlockAtEpochMs() { return unlockAtEpochMs; }
+    public String getReply() {
+        return reply;
+    }
+
+    public void setReply(String reply) {
+        this.reply = reply;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
 }

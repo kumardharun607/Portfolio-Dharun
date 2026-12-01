@@ -54,31 +54,31 @@ public class ChatService {
 
         List> contents = new ArrayList<>();
 
-        // Add system context as initial turn
+        // Add system context turn
         Map<String, Object> systemPart = new HashMap<>();
         systemPart.put("role", "user");
-        systemPart.put("parts", Collections.singletonList(Map.of("text", "System Instructions:\n" + systemContextPrompt)));
+        systemPart.put("parts", Collections.singletonList(Collections.singletonMap("text", "System Instructions:\n" + systemContextPrompt)));
         contents.add(systemPart);
 
         Map<String, Object> systemAck = new HashMap<>();
         systemAck.put("role", "model");
-        systemAck.put("parts", Collections.singletonList(Map.of("text", "Understood. I am ready to answer questions about Dharun.")));
+        systemAck.put("parts", Collections.singletonList(Collections.singletonMap("text", "Understood. I am ready to answer questions about Dharun.")));
         contents.add(systemAck);
 
-        // Append conversation history
+        // Add history turns if present
         if (request.getHistory() != null) {
             for (ChatRequest.ChatTurn turn : request.getHistory()) {
                 Map<String, Object> historyPart = new HashMap<>();
                 historyPart.put("role", turn.getRole());
-                historyPart.put("parts", Collections.singletonList(Map.of("text", turn.getMessage())));
+                historyPart.put("parts", Collections.singletonList(Collections.singletonMap("text", turn.getMessage())));
                 contents.add(historyPart);
             }
         }
 
-        // Add current user prompt
+        // Add active prompt
         Map<String, Object> userPart = new HashMap<>();
         userPart.put("role", "user");
-        userPart.put("parts", Collections.singletonList(Map.of("text", request.getMessage())));
+        userPart.put("parts", Collections.singletonList(Collections.singletonMap("text", request.getMessage())));
         contents.add(userPart);
 
         Map<String, Object> requestBody = new HashMap<>();
@@ -87,6 +87,7 @@ public class ChatService {
         HttpEntity> entity = new HttpEntity<>(requestBody, headers);
 
         try {
+            @SuppressWarnings("rawtypes")
             ResponseEntity response = restTemplate.postForEntity(url, entity, Map.class);
             String textResponse = extractTextFromGeminiResponse(response.getBody());
             return new ChatResponse(textResponse, true);
@@ -96,16 +97,16 @@ public class ChatService {
     }
 
     @SuppressWarnings("unchecked")
-    private String extractTextFromGeminiResponse(Map responseBody) {
+    private String extractTextFromGeminiResponse(Map<?, ?> responseBody) {
         if (responseBody == null) return "No response from AI.";
         try {
-            List candidates = (List) responseBody.get("candidates");
+            List<?> candidates = (List<?>) responseBody.get("candidates");
             if (candidates != null && !candidates.isEmpty()) {
-                Map firstCandidate = (Map) candidates.get(0);
-                Map content = (Map) firstCandidate.get("content");
-                List parts = (List) content.get("parts");
+                Map<?, ?> firstCandidate = (Map<?, ?>) candidates.get(0);
+                Map<?, ?> content = (Map<?, ?>) firstCandidate.get("content");
+                List<?> parts = (List<?>) content.get("parts");
                 if (parts != null && !parts.isEmpty()) {
-                    Map firstPart = (Map) parts.get(0);
+                    Map<?, ?> firstPart = (Map<?, ?>) parts.get(0);
                     return (String) firstPart.get("text");
                 }
             }
