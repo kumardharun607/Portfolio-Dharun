@@ -14,6 +14,7 @@ import org.springframework.web.client.RestTemplate;
 import jakarta.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,31 +54,31 @@ public class ChatService {
 
         List> contents = new ArrayList<>();
 
-        // Add system prompt / portfolio context as initial turn
+        // Add system context as initial turn
         Map<String, Object> systemPart = new HashMap<>();
         systemPart.put("role", "user");
-        systemPart.put("parts", List.of(Map.of("text", "System Instructions:\n" + systemContextPrompt)));
+        systemPart.put("parts", Collections.singletonList(Map.of("text", "System Instructions:\n" + systemContextPrompt)));
         contents.add(systemPart);
 
         Map<String, Object> systemAck = new HashMap<>();
         systemAck.put("role", "model");
-        systemAck.put("parts", List.of(Map.of("text", "Understood. I am ready to answer questions about Dharun.")));
+        systemAck.put("parts", Collections.singletonList(Map.of("text", "Understood. I am ready to answer questions about Dharun.")));
         contents.add(systemAck);
 
-        // Append past conversation turns if available
+        // Append conversation history
         if (request.getHistory() != null) {
             for (ChatRequest.ChatTurn turn : request.getHistory()) {
                 Map<String, Object> historyPart = new HashMap<>();
                 historyPart.put("role", turn.getRole());
-                historyPart.put("parts", List.of(Map.of("text", turn.getMessage())));
+                historyPart.put("parts", Collections.singletonList(Map.of("text", turn.getMessage())));
                 contents.add(historyPart);
             }
         }
 
-        // Add the current user query
+        // Add current user prompt
         Map<String, Object> userPart = new HashMap<>();
         userPart.put("role", "user");
-        userPart.put("parts", List.of(Map.of("text", request.getMessage())));
+        userPart.put("parts", Collections.singletonList(Map.of("text", request.getMessage())));
         contents.add(userPart);
 
         Map<String, Object> requestBody = new HashMap<>();
