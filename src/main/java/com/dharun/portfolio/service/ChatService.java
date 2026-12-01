@@ -53,7 +53,7 @@ public class ChatService {
 
         List> contents = new ArrayList<>();
 
-        // Add system prompt / portfolio context as initial user turn
+        // Add system prompt / portfolio context as initial turn
         Map<String, Object> systemPart = new HashMap<>();
         systemPart.put("role", "user");
         systemPart.put("parts", List.of(Map.of("text", "System Instructions:\n" + systemContextPrompt)));
