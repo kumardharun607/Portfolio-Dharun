@@ -1,7 +1,15 @@
+com\dharun\portfolio\controller\ChatController.class
 com\dharun\portfolio\service\EmailService.class
 com\dharun\portfolio\model\ContactMessage.class
 com\dharun\portfolio\config\WebConfig.class
-com\dharun\portfolio\PortfolioApplication.class
+com\dharun\portfolio\service\TokenQuotaService$UserQuota.class
 com\dharun\portfolio\controller\ContactController.class
+com\dharun\portfolio\model\ChatRequest$ChatTurn.class
+com\dharun\portfolio\service\TokenQuotaService$QuotaStatus.class
+com\dharun\portfolio\PortfolioApplication.class
+com\dharun\portfolio\service\ChatService.class
+com\dharun\portfolio\model\ChatRequest.class
 com\dharun\portfolio\controller\ResumeController.class
+com\dharun\portfolio\model\ChatResponse.class
+com\dharun\portfolio\service\TokenQuotaService.class
 com\dharun\portfolio\config\CorsConfig.class
