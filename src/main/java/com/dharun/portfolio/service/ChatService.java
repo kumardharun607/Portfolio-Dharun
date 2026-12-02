@@ -69,8 +69,12 @@ public class ChatService {
                     new ParameterizedTypeReference>() {}
             );
 
-            Object bodyObj = responseEntity.getBody();
-            Map<?, ?> responseBody = (bodyObj instanceof Map<?, ?>) ? (Map<?, ?>) bodyObj : null;
+            Map<?, ?> responseBody = null;
+            Object rawBody = responseEntity.getBody();
+            if (rawBody instanceof Map<?, ?>) {
+                responseBody = (Map<?, ?>) rawBody;
+            }
+
             String replyText = extractTextFromResponse(responseBody);
 
             return new ChatResponse(replyText, 100, 0, false, 0L);
@@ -85,29 +89,40 @@ public class ChatService {
         }
 
         Object candidatesObj = body.get("candidates");
-        if (!(candidatesObj instanceof List<?> candidates) || candidates.isEmpty()) {
+        if (!(candidatesObj instanceof List<?>)) {
+            return "No response generated.";
+        }
+        List<?> candidates = (List<?>) candidatesObj;
+        if (candidates.isEmpty()) {
             return "No response generated.";
         }
 
         Object firstCandidateObj = candidates.get(0);
-        if (!(firstCandidateObj instanceof Map<?, ?> firstCandidate)) {
+        if (!(firstCandidateObj instanceof Map<?, ?>)) {
             return "No response generated.";
         }
+        Map<?, ?> firstCandidate = (Map<?, ?>) firstCandidateObj;
 
         Object contentObj = firstCandidate.get("content");
-        if (!(contentObj instanceof Map<?, ?> contentMap)) {
+        if (!(contentObj instanceof Map<?, ?>)) {
             return "No response generated.";
         }
+        Map<?, ?> contentMap = (Map<?, ?>) contentObj;
 
         Object partsObj = contentMap.get("parts");
-        if (!(partsObj instanceof List<?> parts) || parts.isEmpty()) {
+        if (!(partsObj instanceof List<?>)) {
+            return "No response generated.";
+        }
+        List<?> parts = (List<?>) partsObj;
+        if (parts.isEmpty()) {
             return "No response generated.";
         }
 
         Object firstPartObj = parts.get(0);
-        if (!(firstPartObj instanceof Map<?, ?> firstPart)) {
+        if (!(firstPartObj instanceof Map<?, ?>)) {
             return "No response generated.";
         }
+        Map<?, ?> firstPart = (Map<?, ?>) firstPartObj;
 
         Object textObj = firstPart.get("text");
         return textObj != null ? textObj.toString() : "No response generated.";
