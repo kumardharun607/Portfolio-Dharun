@@ -1,14 +1,27 @@
 package com.dharun.portfolio.model;
 
 public class ChatResponse {
+
     private String reply;
-    private boolean success;
+    private int remainingTokens;
+    private int usedTokens;
+    private boolean locked;
+    private long resetTimeMillis;
 
-    public ChatResponse() {}
+    public ChatResponse() {
+    }
 
-    public ChatResponse(String reply, boolean success) {
+    public ChatResponse(String reply, boolean locked) {
         this.reply = reply;
-        this.success = success;
+        this.locked = locked;
+    }
+
+    public ChatResponse(String reply, int remainingTokens, int usedTokens, boolean locked, long resetTimeMillis) {
+        this.reply = reply;
+        this.remainingTokens = remainingTokens;
+        this.usedTokens = usedTokens;
+        this.locked = locked;
+        this.resetTimeMillis = resetTimeMillis;
     }
 
     public String getReply() {
@@ -19,11 +32,35 @@ public class ChatResponse {
         this.reply = reply;
     }
 
-    public boolean isSuccess() {
-        return success;
+    public int getRemainingTokens() {
+        return remainingTokens;
     }
 
-    public void setSuccess(boolean success) {
-        this.success = success;
+    public void setRemainingTokens(int remainingTokens) {
+        this.remainingTokens = remainingTokens;
+    }
+
+    public int getUsedTokens() {
+        return usedTokens;
+    }
+
+    public void setUsedTokens(int usedTokens) {
+        this.usedTokens = usedTokens;
+    }
+
+    public boolean isLocked() {
+        return locked;
+    }
+
+    public void setLocked(boolean locked) {
+        this.locked = locked;
+    }
+
+    public long getResetTimeMillis() {
+        return resetTimeMillis;
+    }
+
+    public void setResetTimeMillis(long resetTimeMillis) {
+        this.resetTimeMillis = resetTimeMillis;
     }
 }
