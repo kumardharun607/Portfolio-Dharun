@@ -3,6 +3,7 @@ package com.dharun.portfolio.service;
 import com.dharun.portfolio.model.ChatRequest;
 import com.dharun.portfolio.model.ChatResponse;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -61,14 +62,15 @@ public class ChatService {
                     ? apiUrl + "&key=" + apiKey
                     : apiUrl + "?key=" + apiKey;
 
-            ResponseEntity responseEntity = restTemplate.exchange(
+            ResponseEntity> responseEntity = restTemplate.exchange(
                     endpoint,
                     HttpMethod.POST,
                     entity,
-                    Map.class
+                    new ParameterizedTypeReference>() {}
             );
 
-            Map<?, ?> responseBody = responseEntity.getBody();
+            Object bodyObj = responseEntity.getBody();
+            Map<?, ?> responseBody = (bodyObj instanceof Map<?, ?>) ? (Map<?, ?>) bodyObj : null;
             String replyText = extractTextFromResponse(responseBody);
 
             return new ChatResponse(replyText, 100, 0, false, 0L);
