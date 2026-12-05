@@ -4,7 +4,6 @@ import com.dharun.portfolio.model.ChatRequest;
 import com.dharun.portfolio.model.ChatResponse;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -73,33 +72,33 @@ public class ChatService {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
+        Map requestBody = new HashMap();
+
+        // 1. Add System Instruction Natively
+        Map systemInstruction = new HashMap();
+        systemInstruction.put("parts", Collections.singletonList(
+                Collections.singletonMap("text", systemContextPrompt)
+        ));
+        requestBody.put("systemInstruction", systemInstruction);
+
+        // 2. Build Turn History
         List contents = new ArrayList();
-
-        Map systemPart = new HashMap();
-        systemPart.put("role", "user");
-        systemPart.put("parts", Collections.singletonList(
-                Collections.singletonMap("text", "System Instructions:\n" + systemContextPrompt)
-        ));
-        contents.add(systemPart);
-
-        Map systemAck = new HashMap();
-        systemAck.put("role", "model");
-        systemAck.put("parts", Collections.singletonList(
-                Collections.singletonMap("text", "Understood. I am ready to answer questions about Dharun.")
-        ));
-        contents.add(systemAck);
 
         if (request.getHistory() != null) {
             for (ChatRequest.ChatTurn turn : request.getHistory()) {
-                Map historyPart = new HashMap();
-                historyPart.put("role", turn.getRole());
-                historyPart.put("parts", Collections.singletonList(
-                        Collections.singletonMap("text", turn.getMessage())
-                ));
-                contents.add(historyPart);
+                if (turn != null && turn.getMessage() != null && !turn.getMessage().isBlank()) {
+                    String role = "model".equalsIgnoreCase(turn.getRole()) ? "model" : "user";
+                    Map historyPart = new HashMap();
+                    historyPart.put("role", role);
+                    historyPart.put("parts", Collections.singletonList(
+                            Collections.singletonMap("text", turn.getMessage().trim())
+                    ));
+                    contents.add(historyPart);
+                }
             }
         }
 
+        // 3. Add Current User Message
         Map userPart = new HashMap();
         userPart.put("role", "user");
         userPart.put("parts", Collections.singletonList(
@@ -107,7 +106,6 @@ public class ChatService {
         ));
         contents.add(userPart);
 
-        Map requestBody = new HashMap();
         requestBody.put("contents", contents);
 
         HttpEntity entity = new HttpEntity(requestBody, headers);
@@ -163,14 +161,18 @@ public class ChatService {
                 return "Error parsing response from AI model.";
             }
 
-            Object firstPartObj = parts.get(0);
-            if (!(firstPartObj instanceof Map)) {
-                return "Error parsing response from AI model.";
+            StringBuilder answer = new StringBuilder();
+            for (Object partObj : parts) {
+                if (partObj instanceof Map) {
+                    Object textObj = ((Map) partObj).get("text");
+                    if (textObj != null && !textObj.toString().isBlank()) {
+                        if (answer.length() > 0) answer.append("\n");
+                        answer.append(textObj.toString());
+                    }
+                }
             }
-            Map firstPart = (Map) firstPartObj;
-
-            Object textObj = firstPart.get("text");
-            return textObj != null ? textObj.toString() : "I could not retrieve an answer at this time.";
+            return answer.length() > 0 ? answer.toString()
+                    : "I could not retrieve an answer at this time.";
         } catch (Exception e) {
             return "Error parsing response from AI model.";
         }

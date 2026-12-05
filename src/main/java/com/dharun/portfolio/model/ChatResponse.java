@@ -7,6 +7,7 @@ public class ChatResponse {
     private int usedTokens;
     private boolean locked;
     private long resetTimeMillis;
+    private long unlockAtEpochMs;
 
     public ChatResponse() {
     }
@@ -55,6 +56,10 @@ public class ChatResponse {
     public void setLocked(boolean locked) {
         this.locked = locked;
     }
+
+    public long getUnlockAtEpochMs() { return unlockAtEpochMs; }
+
+    public void setUnlockAtEpochMs(long unlockAtEpochMs) { this.unlockAtEpochMs = unlockAtEpochMs; }
 
     public long getResetTimeMillis() {
         return resetTimeMillis;

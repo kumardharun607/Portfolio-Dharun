@@ -1,0 +1,213 @@
+/* Floating Bottom-Right Chat Launcher */
+#portfolio-chat-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6b46c1, #9f7aea);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 8px 24px rgba(107, 70, 193, 0.45);
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#portfolio-chat-launcher:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 28px rgba(107, 70, 193, 0.6);
+}
+
+/* Chat Window Container */
+#portfolio-chat-window {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 500px;
+    max-height: calc(100vh - 120px);
+    background: #14121d;
+    border: 1px solid rgba(159, 122, 234, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f3f4f6;
+}
+
+#portfolio-chat-window.open {
+    display: flex;
+    animation: chatSlideUp 0.25s ease-out;
+}
+
+@keyframes chatSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header & Token Meter */
+.chat-header {
+    background: linear-gradient(135deg, #553c9a, #6b46c1);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header-title {
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #48bb78;
+}
+
+.chat-close-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.chat-quota-bar {
+    background: #1e1b2e;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #d6bcfa;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(159, 122, 234, 0.2);
+}
+
+/* Messages Area */
+.chat-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-msg {
+    max-width: 84%;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    word-wrap: break-word;
+}
+
+.chat-msg.bot {
+    align-self: flex-start;
+    background: #231f36;
+    border: 1px solid rgba(159, 122, 234, 0.25);
+    color: #f3f4f6;
+}
+
+.chat-msg.user {
+    align-self: flex-end;
+    background: #6b46c1;
+    color: #ffffff;
+}
+
+/* Predefined Quick Questions */
+.chat-suggestions {
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #181524;
+    border-top: 1px solid rgba(159, 122, 234, 0.15);
+}
+
+.chat-chip {
+    background: rgba(107, 70, 193, 0.22);
+    border: 1px solid rgba(159, 122, 234, 0.45);
+    color: #e9d8fd;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.chat-chip:hover:not(:disabled) {
+    background: #6b46c1;
+    color: #ffffff;
+}
+
+.chat-chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Cooldown Lock Banner */
+.chat-cooldown-banner {
+    display: none;
+    background: #2d1b2e;
+    color: #feb2b2;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    text-align: center;
+    border-top: 1px solid rgba(254, 178, 178, 0.3);
+}
+
+/* Input Footer */
+.chat-input-area {
+    display: flex;
+    padding: 10px;
+    background: #1a1728;
+    border-top: 1px solid rgba(159, 122, 234, 0.25);
+    gap: 8px;
+}
+
+#portfolio-chat-input {
+    flex: 1;
+    background: #12101c;
+    border: 1px solid rgba(159, 122, 234, 0.35);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: #ffffff;
+    font-size: 13.5px;
+    outline: none;
+}
+
+#portfolio-chat-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#portfolio-chat-send {
+    background: #6b46c1;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#portfolio-chat-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

@@ -14,13 +14,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/chatbot.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 </head>
 <body>
     <canvas id="webgl-bg"></canvas>
-    <div id="robot-container"></div>
-
     <nav>
-        <div class="logo">Dharun<span>kumar</span></div>
+        <div class="brand-group" id="navbarBrandGroup">
+            <div id="robot-container" aria-label="AI robot developer typing Java and PHP code">
+                <img src="/images/ai-robot-developer.png" alt="AI robot sitting at a desk and coding Java and PHP">
+                <span class="robot-code-caret" aria-hidden="true"></span>
+                <span class="robot-ai-label">AI · JAVA · PHP</span>
+            </div>
+            <div class="logo">Dharun<span>kumar</span></div>
+        </div>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
@@ -75,7 +82,7 @@
         <div class="glass-panel" data-tilt data-tilt-max="3" data-tilt-speed="400">
             <h3 style="margin-bottom: 15px; color: var(--secondary);"><i class="fa-solid fa-user-astronaut"></i> Professional Profile</h3>
             <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 20px;">
-                Results-driven Full Stack Developer with professional experience in PHP, Laravel, and Java technologies. I am passionate about creating innovative web solutions and have gained hands-on exposure to real-time project workflows and debugging. My career objective is to leverage my skills in RESTful APIs, database management, and UI styling to deliver efficient and high-quality software solutions.
+                Adaptable Full Stack Developer with experience as a Web Developer at Quantum QLabs and as a Full Stack PHP Developer at MIC and MAC Solutions. I completed offline Java Full Stack Development training at QSpiders, Vadapalani, Chennai. Although my formal course focused on Java, I quickly adapted to PHP development and learned PHP within the first two months of my training at MIC and MAC Solutions. This journey reflects my ability to learn quickly, embrace new technologies, and deliver practical web solutions using PHP, Laravel, Java, Spring Boot, JavaScript, and SQL.
             </p>
             <div class="info-row">
                 <div><strong>Location:</strong> Chennai, Tamil Nadu</div>
@@ -125,24 +132,29 @@
 
     <!-- Experience -->
     <section id="experience" class="container">
-        <h2 class="section-title">Experience</h2>
+        <h2 class="section-title">Experience & Professional Training</h2>
         <div class="glass-panel" data-tilt data-tilt-max="2" data-tilt-speed="400" style="margin-left: auto;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
-                <div>
-                    <h3 style="font-size: 1.5rem; color: #fff;">Software Engineer</h3>
-                    <p style="color: var(--secondary); font-weight: 600;">Mic & Mac Solution Pvt Ltd</p>
-                </div>
+            <div style="margin-bottom: 26px;">
+                <h3 style="font-size: 1.5rem; color: #fff;">Full Stack PHP Developer</h3>
+                <p style="color: var(--secondary); font-weight: 600;">MIC and MAC Solutions · Chennai</p>
+                <p style="color: var(--text-muted); margin-top: 5px;">May 2026 – Present</p>
+                <ul style="color: var(--text-muted); line-height: 2; margin: 12px 0 0 20px;">
+                    <li>Currently working as a Full Stack PHP Developer.</li>
+                    <li>Quickly learned PHP within the first two months of the training period and adapted from a Java Full Stack learning background to PHP development.</li>
+                    <li>Apply a flexible learning approach to new tools, technologies, and development tasks.</li>
+                </ul>
             </div>
-            <ul style="color: var(--text-muted); line-height: 2; margin-left: 20px; margin-bottom: 30px;">
-                <li>Full-cycle web application development and maintenance.</li>
-                <li>Designed and developed robust REST APIs for cross-platform integration.</li>
-                <li>Database management, optimization, and query tuning.</li>
-                <li>Active feature implementation and advanced bug fixing.</li>
-            </ul>
-            <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
-                <h3 style="font-size: 1.3rem; color: #fff;">Internship</h3>
-                <p style="color: var(--secondary); font-weight: 600;">QuantumQLabs (10/2024 - 05/2025)</p>
-                <p style="color: var(--text-muted); margin-top: 10px;">Worked in a challenging environment to develop innovative web solutions, gaining hands-on exposure to real-time project workflows and debugging.</p>
+            <div style="border-top: 1px solid var(--glass-border); padding-top: 22px;">
+                <h3 style="font-size: 1.35rem; color: #fff;">Java Full Stack Development – Offline Course</h3>
+                <p style="color: var(--secondary); font-weight: 600;">QSpiders · Vadapalani, Chennai</p>
+                <p style="color: var(--text-muted); margin-top: 5px;">June 2025 – May 2026</p>
+                <p style="color: var(--text-muted); margin-top: 10px;">Completed offline Java Full Stack Development training. The ability to transition from Java-focused training to PHP development demonstrates adaptability and quick learning.</p>
+            </div>
+            <div style="border-top: 1px solid var(--glass-border); padding-top: 22px; margin-bottom: 22px;">
+                <h3 style="font-size: 1.35rem; color: #fff;">Web Developer</h3>
+                <p style="color: var(--secondary); font-weight: 600;">Quantum QLabs · Tiruppur</p>
+                <p style="color: var(--text-muted); margin-top: 5px;">July 2024 – May 2025</p>
+                <p style="color: var(--text-muted); margin-top: 10px;">Gained practical experience in web development and strengthened the foundation for building web-based solutions.</p>
             </div>
         </div>
     </section>
@@ -168,7 +180,7 @@
                 </div>
             </div>
             <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
-                 onclick="openModal('Agni Scrap Distributor CRM', 'Laravel, PHP, MySQL, AJAX, jQuery', 'Complete CRM solution developed for logistics, inventory, and distributor management with live deployment.', 'https://agniscarpdistributercrm.site.je/login')">
+                 onclick="openModal('Agni Scrap Distributor CRM', 'Laravel, PHP, MySQL, AJAX, jQuery', 'Complete CRM solution developed for logistics, inventory, and distributor management with live deployment.', 'https://github.com/kumardharun607', 'https://agniscarpdistributercrm.site.je/login')">
                 <div class="project-content">
                     <div class="project-tags"><span class="tag">Laravel</span><span class="tag">PHP</span></div>
                     <h3>Agni Scrap CRM</h3>
@@ -176,7 +188,7 @@
                 </div>
             </div>
             <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
-                 onclick="openModal('Master CRUD Management', 'Laravel, PHP, MySQL', 'Master CRUD Management application built for streamlined data manipulation and country records management.', 'https://mastercrud.42web.io/country')">
+                 onclick="openModal('Master CRUD Management', 'Laravel, PHP, MySQL', 'Master CRUD Management application built for streamlined data manipulation and country records management.', 'https://github.com/kumardharun607', 'https://mastercrud.42web.io/country')">
                 <div class="project-content">
                     <div class="project-tags"><span class="tag">Laravel</span><span class="tag">CRUD</span></div>
                     <h3>Master CRUD Management</h3>
@@ -184,7 +196,7 @@
                 </div>
             </div>
             <div class="project-card" data-tilt data-tilt-max="8" data-tilt-speed="400"
-                 onclick="openModal('Kanban Task Management', 'HTML, CSS, JavaScript, UI/UX', 'Interactive Kanban task management board designed for tracking workflows, task statuses, and personal productivity.', 'https://kanban.site.je/front_ui.html')">
+                 onclick="openModal('Kanban Task Management', 'HTML, CSS, JavaScript, UI/UX', 'Interactive Kanban task management board designed for tracking workflows, task statuses, and personal productivity.', 'https://github.com/kumardharun607', 'https://kanban.site.je/front_ui.html')">
                 <div class="project-content">
                     <div class="project-tags"><span class="tag">Frontend</span><span class="tag">JavaScript</span></div>
                     <h3>Kanban Task Management</h3>
@@ -278,7 +290,10 @@
             <h2 id="m-title"></h2>
             <p id="m-tech"></p>
             <p id="m-desc"></p>
-            <a id="m-link" href="#" target="_blank" class="btn btn-primary"><i class="fa-solid fa-link"></i> Live Server / Repo Link</a>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+                <a id="m-github" href="https://github.com/kumardharun607" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub Profile</a>
+                <a id="m-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fa-solid fa-globe"></i> Live Project</a>
+            </div>
         </div>
     </div>
 

@@ -4,192 +4,91 @@ document.addEventListener("DOMContentLoaded", () => {
         "What are Dharun's core skills?",
         "Tell me about his top projects",
         "What is his educational background?",
+        "Explain his Java to PHP career transition",
         "How can I contact or hire Dharun?"
     ];
+    let chatHistory = [], isSending = false, cooldownTimer = null;
 
-    let chatHistory = [];
-    let isSending = false;
-    let cooldownTimer = null;
-
-    // Inject Floating Launcher & Chat Window into DOM
     const launcher = document.createElement("button");
-    launcher.id = "portfolio-chat-launcher";
-    launcher.title = "Ask Dharun's AI Assistant";
-    launcher.innerHTML = "💬";
+    launcher.id = "portfolio-chat-launcher"; launcher.title = "Ask Dharun's AI Assistant";
+    launcher.setAttribute("aria-label", "Open AI chat"); launcher.innerHTML = '<i class="fa-solid fa-robot"></i>';
     document.body.appendChild(launcher);
+    const greeting = document.createElement('div');
+    greeting.id = 'chat-greeting-bubble';
+    greeting.innerHTML = '<strong>✦ Powered by Gemini AI</strong>Hi! How can I help you today?';
+    document.body.appendChild(greeting);
 
     const chatWindow = document.createElement("div");
     chatWindow.id = "portfolio-chat-window";
     chatWindow.innerHTML = `
-        <div class="chat-header">
-            <div class="chat-header-title">
-                <span class="chat-status-dot"></span>
-                <span>Dharun's Portfolio AI</span>
-            </div>
-            <button class="chat-close-btn" id="portfolio-chat-close" aria-label="Close chat">&times;</button>
-        </div>
-        <div class="chat-quota-bar">
-            <span>Session Tokens</span>
-            <span id="chat-token-display">Loading...</span>
-        </div>
-        <div class="chat-messages" id="portfolio-chat-messages">
-            <div class="chat-msg bot">
-                Hi there! 👋 I'm Dharunkumar's portfolio assistant. Ask me anything about Dharun's skills, projects, resume, or how to get in touch!
-            </div>
-        </div>
-        <div class="chat-suggestions" id="portfolio-chat-suggestions"></div>
-        <div class="chat-cooldown-banner" id="portfolio-chat-cooldown"></div>
-        <form class="chat-input-area" id="portfolio-chat-form">
-            <input type="text" id="portfolio-chat-input" placeholder="Ask about Dharun's portfolio..." maxlength="400" autocomplete="off" />
-            <button type="submit" id="portfolio-chat-send">Send</button>
-        </form>
-    `;
+      <div class="chat-header"><div style="flex:1"><div class="chat-header-title"><span class="chat-status-dot"></span><span>Dharun's Portfolio AI</span></div><span class="chat-ai-subtitle"><span class="chat-ai-spark">✦</span> Powered by Gemini AI · Resume Assistant</span></div>
+      <button class="chat-close-btn" id="portfolio-chat-close" aria-label="Close chat">&times;</button></div>
+      <div class="chat-quota-bar"><span>Token usage</span><div class="chat-quota-track"><div class="chat-quota-fill" id="chat-quota-fill"></div></div><span id="chat-token-display">Checking quota…</span></div>
+      <div class="chat-messages" id="portfolio-chat-messages"><div class="chat-msg bot"><p>Hi there! 👋 I'm Dharun's AI portfolio assistant.</p><p>I can explain his experience, technical skills, projects, education and career journey. What would you like to know?</p></div></div>
+      <div class="chat-suggestions" id="portfolio-chat-suggestions"></div><div class="chat-cooldown-banner" id="portfolio-chat-cooldown"></div>
+      <form class="chat-input-area" id="portfolio-chat-form"><input type="text" id="portfolio-chat-input" placeholder="Ask anything about Dharun..." maxlength="1000" autocomplete="off"/><button type="submit" id="portfolio-chat-send">Send</button></form>`;
     document.body.appendChild(chatWindow);
 
-    const closeBtn = document.getElementById("portfolio-chat-close");
-    const messagesEl = document.getElementById("portfolio-chat-messages");
-    const suggestionsEl = document.getElementById("portfolio-chat-suggestions");
-    const cooldownEl = document.getElementById("portfolio-chat-cooldown");
-    const tokenDisplayEl = document.getElementById("chat-token-display");
-    const formEl = document.getElementById("portfolio-chat-form");
-    const inputEl = document.getElementById("portfolio-chat-input");
-    const sendBtn = document.getElementById("portfolio-chat-send");
+    const closeBtn = document.getElementById("portfolio-chat-close"), messagesEl = document.getElementById("portfolio-chat-messages");
+    const suggestionsEl = document.getElementById("portfolio-chat-suggestions"), cooldownEl = document.getElementById("portfolio-chat-cooldown");
+    const tokenDisplayEl = document.getElementById("chat-token-display"), quotaFill = document.getElementById('chat-quota-fill');
+    const formEl = document.getElementById("portfolio-chat-form"), inputEl = document.getElementById("portfolio-chat-input"), sendBtn = document.getElementById("portfolio-chat-send");
 
-    // Render Predefined Question Chips
-    PREDEFINED_QUESTIONS.forEach((question) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "chat-chip";
-        chip.textContent = question;
-        chip.addEventListener("click", () => handleSend(question));
-        suggestionsEl.appendChild(chip);
-    });
+    function openChat(){ chatWindow.classList.add('open'); greeting.style.display='none'; syncQuotaWithServer(); }
+    function closeChat(){ chatWindow.classList.remove('open'); greeting.style.display='block'; }
+    PREDEFINED_QUESTIONS.forEach(q => { const chip=document.createElement('button'); chip.type='button'; chip.className='chat-chip'; chip.textContent=q; chip.addEventListener('click',()=>handleSend(q)); suggestionsEl.appendChild(chip); });
+    launcher.addEventListener('click',()=>chatWindow.classList.contains('open')?closeChat():openChat());
+    greeting.addEventListener('click',openChat); closeBtn.addEventListener('click',closeChat);
+    formEl.addEventListener('submit',e=>{e.preventDefault();const q=inputEl.value.trim();if(q)handleSend(q);});
 
-    launcher.addEventListener("click", () => {
-        chatWindow.classList.toggle("open");
-        if (chatWindow.classList.contains("open")) {
-            syncQuotaWithServer();
-            inputEl.focus();
-        }
-    });
-
-    closeBtn.addEventListener("click", () => {
-        chatWindow.classList.remove("open");
-    });
-
-    formEl.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const text = inputEl.value.trim();
-        if (text) {
-            handleSend(text);
-        }
-    });
-
-    function appendMessage(role, text) {
-        const div = document.createElement("div");
-        div.className = `chat-msg ${role}`;
-        div.textContent = text;
-        messagesEl.appendChild(div);
-        messagesEl.scrollTop = messagesEl.scrollHeight;
-        return div;
+    function renderMarkdown(target, text){
+      const raw = window.marked ? marked.parse(String(text || ''), { breaks:true, gfm:true }) : String(text || '').replace(/\n/g,'<br>');
+      target.innerHTML = window.DOMPurify ? DOMPurify.sanitize(raw,{USE_PROFILES:{html:true}}) : document.createTextNode(String(text || '')).textContent;
+      target.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});
     }
-
-    function setControlsDisabled(disabled) {
-        inputEl.disabled = disabled;
-        sendBtn.disabled = disabled;
-        document.querySelectorAll(".chat-chip").forEach((c) => (c.disabled = disabled));
+    function appendMessage(role,text){const div=document.createElement('div');div.className=`chat-msg ${role}`;if(role==='bot')renderMarkdown(div,text);else div.textContent=text;messagesEl.appendChild(div);messagesEl.scrollTop=messagesEl.scrollHeight;return div;}
+    function setControlsDisabled(disabled){inputEl.disabled=disabled;sendBtn.disabled=disabled;document.querySelectorAll('.chat-chip').forEach(c=>c.disabled=disabled);}
+    function applyQuotaState(remaining,max,locked,unlockAt){
+      if(typeof remaining!=='number'||typeof max!=='number')return;
+      localStorage.setItem(STORAGE_KEY,JSON.stringify({remainingTokens:remaining,maxTokens:max,locked,unlockAtEpochMs:unlockAt}));
+      tokenDisplayEl.textContent=`${remaining.toLocaleString()} / ${max.toLocaleString()} left`;
+      quotaFill.style.width=`${Math.max(0,Math.min(100,(remaining/max)*100))}%`;
+      if(cooldownTimer){clearInterval(cooldownTimer);cooldownTimer=null;}
+      if(locked&&unlockAt>Date.now()){
+        setControlsDisabled(true);cooldownEl.style.display='block';
+        const tick=()=>{const ms=unlockAt-Date.now();if(ms<=0){clearInterval(cooldownTimer);cooldownEl.style.display='none';setControlsDisabled(false);syncQuotaWithServer();return;}const sec=Math.floor(ms/1000);cooldownEl.textContent=`Token limit reached. Chat reopens in ${Math.floor(sec/3600)}h ${Math.floor((sec%3600)/60)}m ${sec%60}s`;};
+        tick();cooldownTimer=setInterval(tick,1000);
+      }else{cooldownEl.style.display='none';setControlsDisabled(isSending);}
     }
-
-    function applyQuotaState(remainingTokens, maxTokens, locked, unlockAtEpochMs) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ remainingTokens, maxTokens, locked, unlockAtEpochMs }));
-        tokenDisplayEl.textContent = `${remainingTokens} / ${maxTokens} left`;
-
-        if (cooldownTimer) {
-            clearInterval(cooldownTimer);
-            cooldownTimer = null;
-        }
-
-        if (locked && unlockAtEpochMs > Date.now()) {
-            setControlsDisabled(true);
-            cooldownEl.style.display = "block";
-
-            const updateCountdown = () => {
-                const diffMs = unlockAtEpochMs - Date.now();
-                if (diffMs <= 0) {
-                    clearInterval(cooldownTimer);
-                    cooldownEl.style.display = "none";
-                    setControlsDisabled(false);
-                    syncQuotaWithServer();
-                    return;
-                }
-                const totalSec = Math.floor(diffMs / 1000);
-                const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-                const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-                const secs = String(totalSec % 60).padStart(2, "0");
-                cooldownEl.textContent = `Token limit reached. Chat reopens in ${hrs}h ${mins}m ${secs}s`;
-            };
-
-            updateCountdown();
-            cooldownTimer = setInterval(updateCountdown, 1000);
-        } else {
-            cooldownEl.style.display = "none";
-            setControlsDisabled(isSending);
-        }
+    async function syncQuotaWithServer(){
+      tokenDisplayEl.textContent='Checking quota…';
+      try {
+        const r=await fetch('/api/chat/status',{method:'GET',credentials:'same-origin',cache:'no-store',headers:{'Accept':'application/json'}});
+        if(!r.ok) throw new Error('Quota status endpoint returned '+r.status);
+        const d=await r.json();
+        if(typeof d.remainingTokens!=='number'||typeof d.maxTokens!=='number') throw new Error('Invalid quota response');
+        applyQuotaState(d.remainingTokens,d.maxTokens,!!d.locked,Number(d.unlockAtEpochMs||0));
+      } catch(e) {
+        const c=localStorage.getItem(STORAGE_KEY);
+        if(c){try{const d=JSON.parse(c);applyQuotaState(d.remainingTokens,d.maxTokens,!!d.locked,Number(d.unlockAtEpochMs||0));tokenDisplayEl.title='Showing last saved quota; server status is temporarily unavailable.';}catch(_){tokenDisplayEl.textContent='Quota unavailable';}}
+        else {tokenDisplayEl.textContent='Quota unavailable';quotaFill.style.width='0%';}
+        console.error('Unable to load chatbot token quota:',e);
+      }
     }
-
-    async function syncQuotaWithServer() {
-        const cached = localStorage.getItem(STORAGE_KEY);
-        if (cached) {
-            const parsed = JSON.parse(cached);
-            applyQuotaState(parsed.remainingTokens, parsed.maxTokens, parsed.locked, parsed.unlockAtEpochMs);
-        }
-
-        try {
-            const res = await fetch("/api/chat/status");
-            if (res.ok) {
-                const data = await res.json();
-                applyQuotaState(data.remainingTokens, data.maxTokens, data.locked, data.unlockAtEpochMs);
-            }
-        } catch (err) {
-            // Keep cached UI state if offline
-        }
+    async function handleSend(text){
+      if(isSending)return;isSending=true;inputEl.value='';setControlsDisabled(true);appendMessage('user',text);
+      const thinking=appendMessage('bot','');thinking.innerHTML='<span class="chat-typing">Thinking <i></i><i></i><i></i></span>';
+      try{
+        const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history:chatHistory})});
+        const data=await res.json();
+        renderMarkdown(thinking,data.reply || data.message || data.error || 'I could not generate a response. Please try again.');
+        if(res.ok&&!data.locked){chatHistory.push({role:'user',message:text},{role:'model',message:data.reply});}
+        if(typeof data.remainingTokens==='number'&&typeof data.maxTokens==='number')applyQuotaState(data.remainingTokens,data.maxTokens,!!data.locked,Number(data.unlockAtEpochMs||0));
+        else {setControlsDisabled(false);await syncQuotaWithServer();}
+      }catch(err){thinking.textContent='Unable to connect right now. Please try again shortly.';setControlsDisabled(false);}
+      finally{isSending=false;if(cooldownEl.style.display==='none'||!cooldownEl.style.display)setControlsDisabled(false);messagesEl.scrollTop=messagesEl.scrollHeight;}
     }
-
-    async function handleSend(text) {
-        if (isSending) return;
-        isSending = true;
-        inputEl.value = "";
-        setControlsDisabled(true);
-
-        appendMessage("user", text);
-        const typingBubble = appendMessage("bot", "Thinking...");
-
-        try {
-            const res = await fetch("/api/chat", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    message: text,
-                    history: chatHistory
-                })
-            });
-
-            const data = await res.json();
-            typingBubble.textContent = data.reply;
-
-            if (res.ok && !data.locked) {
-                chatHistory.push({ role: "user", text });
-                chatHistory.push({ role: "model", text: data.reply });
-            }
-
-            isSending = false;
-            applyQuotaState(data.remainingTokens, data.maxTokens, data.locked, data.unlockAtEpochMs);
-        } catch (err) {
-            typingBubble.textContent = "Unable to connect right now. Please try again shortly.";
-            isSending = false;
-            setControlsDisabled(false);
-        }
-    }
-
+    // Welcome chat automatically whenever the portfolio page is opened or refreshed.
     syncQuotaWithServer();
+    window.setTimeout(()=>{openChat();},900);
 });

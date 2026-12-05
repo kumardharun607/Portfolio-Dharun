@@ -4,13 +4,19 @@
  */
 
 // ========== Modal ==========
-function openModal(title, tech, desc, link) {
+function openModal(title, tech, desc, githubLink, liveLink) {
     document.getElementById('m-title').innerText = title;
     document.getElementById('m-tech').innerText = 'Stack: ' + tech;
     document.getElementById('m-desc').innerText = desc;
-    const a = document.getElementById('m-link');
-    a.href = link;
-    a.style.display = (link === '#' || !link) ? 'none' : 'inline-flex';
+
+    const github = document.getElementById('m-github');
+    github.href = githubLink || 'https://github.com/kumardharun607';
+    github.style.display = 'inline-flex';
+
+    const live = document.getElementById('m-link');
+    live.href = liveLink || '#';
+    live.style.display = liveLink ? 'inline-flex' : 'none';
+
     document.getElementById('projectModal').style.display = 'flex';
 }
 function closeModal() {
